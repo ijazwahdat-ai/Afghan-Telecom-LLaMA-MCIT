@@ -7,17 +7,17 @@ This repository contains the dataset, fine-tuning scripts, and deployment code f
 To demonstrate the real-world applicability and accessibility of our fine-tuned LLaMA-2 model, we engineered two distinct deployment environments: a dedicated local Web Application and a Telegram Bot interface.
 
 ### 1. Telegram Bot Interface
-*(The model successfully understands complex, localized queries and returns highly factual responses.)*
+*The model successfully understands complex, localized queries and returns highly factual responses.*
 
 ![Telegram Bot Interface](assets/telegram_bot.jpg)
 
 ### 2. Web Application Interface
-*(A custom-built, user-friendly UI for seamless interaction with the fine-tuned model.)*
+*A custom-built, user-friendly UI for seamless interaction with the fine-tuned model.*
 
 ![Web Application Interface](assets/web_app.jpg)
 
 ### 3. Real-time Demonstration Video
-*(Please watch the short video below demonstrating the real-time interaction and inference speed of our model.)*
+*Please watch the short video below demonstrating the real-time interaction and inference speed of our model.*
 
 https://github.com/user-attachments/assets/625f8d68-db87-4a28-8fec-0fda0f399392
 
