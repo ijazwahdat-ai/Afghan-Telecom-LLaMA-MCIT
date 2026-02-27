@@ -1,0 +1,15 @@
+torch
+transformers
+peft
+bitsandbytes
+datasets
+trl
+evaluate
+rouge_score
+bert_score
+fastapi
+uvicorn
+pyngrok
+nest_asyncio
+pandas
+tqdm

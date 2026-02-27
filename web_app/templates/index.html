@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Telecom Services Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!--Password Login Page-->
+<div id="login-container" class="login-container">
+    <h2>Enter Your Password</h2>
+    <form id="login-form">
+        <input type="password" id="password" placeholder="Enter your password" required>
+        <button type="submit">Submit</button>
+        <div id="error-message" style="color: red; display: none;">Incorrect password. Please try again.</div>
+    </form>
+</div>
+
+<!-- Chat Bot Page -->
+<div id="chat-container" class="chat-container" style="display: none;">
+    <h2>Welcome to Telecom Services Chat Bot</h2>
+
+    <div class="chat-box" id="chat-box">
+        <!--Chat read from sessionStorage  -->
+    </div>
+
+    <form id="chat-form">
+        <textarea name="message" id="message" placeholder="Ask anything..." required></textarea>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<script>
+
+const correctPassword = "wahdat";
+
+
+const loginContainer = document.getElementById("login-container");
+const chatContainer = document.getElementById("chat-container");
+const loginForm = document.getElementById("login-form");
+const passwordInput = document.getElementById("password");
+const errorMessage = document.getElementById("error-message");
+const chatBox = document.getElementById("chat-box");
+
+
+loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const enteredPassword = passwordInput.value.trim();
+    console.log("Entered Password: " + enteredPassword);
+
+    if (enteredPassword === correctPassword) {
+
+        loginContainer.style.display = "none";
+        chatContainer.style.display = "block";
+        sessionStorage.setItem("loggedIn", "true");
+
+
+        sessionStorage.removeItem("chatHistory");
+
+
+        loadChatHistory();
+
+    } else {
+
+        errorMessage.style.display = "block";
+    }
+});
+
+
+window.onload = function() {
+    const loggedIn = sessionStorage.getItem("loggedIn");
+    console.log("Logged In: " + loggedIn);
+
+    if (!loggedIn) {
+
+        loginContainer.style.display = "block";
+        chatContainer.style.display = "none";
+        sessionStorage.clear();
+    } else {
+
+        loginContainer.style.display = "none";
+        chatContainer.style.display = "block";
+        sessionStorage.removeItem("chatHistory");
+        loadChatHistory();
+    }
+};
+
+
+function saveChatHistory(userMessage, botResponse) {
+    let chatHistory = JSON.parse(sessionStorage.getItem('chatHistory')) || [];
+    chatHistory.push({ user: userMessage, bot: botResponse });
+    sessionStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+}
+
+
+function loadChatHistory() {
+    const chatHistory = JSON.parse(sessionStorage.getItem('chatHistory')) || [];
+    chatHistory.forEach(chat => {
+        const userDiv = document.createElement("div");
+        userDiv.className = "chat-message user";
+        userDiv.innerHTML = `<div class="message-text">${chat.user}</div>`;
+        chatBox.appendChild(userDiv);
+
+        const botDiv = document.createElement("div");
+        botDiv.className = "chat-message bot";
+        botDiv.innerHTML = `<div class="message-text">${chat.bot}</div>`;
+        chatBox.appendChild(botDiv);
+    });
+}
+
+
+const form = document.getElementById("chat-form");
+const messageInput = document.getElementById("message");
+
+messageInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        form.dispatchEvent(new Event("submit"));
+    }
+});
+
+form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const userMessage = messageInput.value.trim();
+    if (!userMessage) return;
+
+
+    const userDiv = document.createElement("div");
+    userDiv.className = "chat-message user";
+    userDiv.innerHTML = `<div class="message-text">${userMessage}</div>`;
+    chatBox.appendChild(userDiv);
+
+
+    const uniqueId = `loading-${Date.now()}`;
+    const botDiv = document.createElement("div");
+    botDiv.className = "chat-message bot";
+    botDiv.id = uniqueId;
+    botDiv.innerHTML = `
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+    `;
+    chatBox.appendChild(botDiv);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+    messageInput.value = "";
+
+    try {
+        const response = await fetch("/send_message", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: userMessage })
+        });
+
+        const data = await response.json();
+        const loadingDiv = document.getElementById(uniqueId);
+        loadingDiv.innerHTML = `<div class="message-text">${data.response}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+
+        saveChatHistory(userMessage, data.response);
+
+    } catch (error) {
+        const loadingDiv = document.getElementById(uniqueId);
+        loadingDiv.innerHTML = `<div class="message-text"> Error fetching response</div>`;
+    }
+});
+</script>
+
+</body>
+</html>
