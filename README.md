@@ -19,7 +19,7 @@ To demonstrate the real-world applicability and accessibility of our fine-tuned 
 ### 3. Real-time Demonstration Video
 *(Please watch the short video below demonstrating the real-time interaction and inference speed of our model.)*
 
-<video src="assets/Project-Demo.mp4" controls width="100%"></video>
+https://github.com/user-attachments/assets/625f8d68-db87-4a28-8fec-0fda0f399392
 
 ##   Repository Architecture
 
