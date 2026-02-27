@@ -19,10 +19,7 @@ To demonstrate the real-world applicability and accessibility of our fine-tuned 
 ### 3. Real-time Demonstration Video
 *(Please watch the short video below demonstrating the real-time interaction and inference speed of our model.)*
 
-**(دقیقاً در همین خط از محیط گیت‌هاب، ویدیوی خود را Drag & Drop کنید تا آپلود شود و جایگزین این متن فارسی گردد)**
-
----
----
+<video src="assets/Project-Demo.mp4" controls width="100%"></video>
 
 ##   Repository Architecture
 
