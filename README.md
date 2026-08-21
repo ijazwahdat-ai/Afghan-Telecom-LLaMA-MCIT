@@ -1,4 +1,4 @@
-# Adapting and Optimizing LLaMA-2-7B for Telecom Customer Support in Afghanistan using QLoRA
+# Fine-Tuning LLaMA-2-7B for Telecom Customer Support in Afghanistan through QLoRA
 
 This repository contains the dataset, fine-tuning scripts, and deployment code for the paper submitted to **KPU-iJET**: *"Adapting and Optimizing LLaMA-2-7B for Telecom Customer Support in Afghanistan using QLoRA."*
 
